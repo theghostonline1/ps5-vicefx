@@ -152,6 +152,8 @@ jobs:
 
       - name: Game builds (game_build.h, game_pick.inc - 01.002.001 keeps its addresses, a game no table knows is refused)
         run: bash native/one/tests/run_game_build_test.sh
+      - name: Game address (game_base.h - from firmware 14 the game is not at 0x400000; the loader writes where it is into the module)
+        run: bash native/one/tests/run_game_base_test.sh
       - name: Game addresses (every fixed one goes through GB(..), so it is looked up in the running build's table)
         run: bash native/tools/tests/run_game_build_check.sh
       - name: Module region guard (native/tools/region_check.py - the module's span in 16 KiB pages as the loader maps it; with Frame gen ON the game crashed at launch from 47424 KiB on, so a payload built here must stay at or under 47100 KiB)
