@@ -1,0 +1,19 @@
+name: fork build
+on:
+  push:
+    branches: [ci-build]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: LLVM and tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang-18 lld-18 llvm-18 llvm-18-dev zlib1g-dev glslang-tools spirv-tools >/dev/null
+          echo /usr/lib/llvm-18/bin >> "$GITHUB_PATH"
+      - run: git clone -q --depth 1 https://github.com/Swordpdf/PS5SX2 /tmp/PS5SX2
+      - run: LLVM_CONFIG=/usr/lib/llvm-18/bin/llvm-config bash toolchain/setup.sh
+      - run: PS5SX2=/tmp/PS5SX2 bash toolchain/build-all.sh
+      - run: grep -c 'error' toolchain/module-build.log || true

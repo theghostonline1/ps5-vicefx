@@ -2,7 +2,7 @@ name: host checks
 
 on:
   push:
-    branches: [main]
+    branches: [ci-build]
   pull_request:
 
 permissions:
